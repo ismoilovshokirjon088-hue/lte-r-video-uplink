@@ -1,0 +1,4 @@
+case,safety_frames,within_80ms_pct_away_from_border,within_80ms_pct_border_window_-4s_to_+2s,within_80ms_pct_all
+base,272317,99.014,89.97,97.268
+noho,272317,99.014,90.567,97.384
+los,272317,100.0,99.994,99.999

@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-12-12T12:29:59Z",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "numba": "0.68.1",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "script": "validation_priority_queue/run.py",
+  "capacity_bps": 9000000.0,
+  "fps": 3.0,
+  "note": "Simulated delays include the 1 ms TTI granularity: about +0.5 ms to the next TTI boundary at arrival and up to +1 ms at completion (end of TTI). The difference column should stay within one TTI."
+}

@@ -1,0 +1,21 @@
+factor,setting,safety_within_budget,ci95_half,saloon_delivered_mbps,saloon_ci95_half_mbps,safety_not_delivered
+Baseline,base,0.972679,0.004839,2.730172,0.019569,0.007701
+"Handover interruption, 0 or 20 ms (50 ms)",low,0.973836,0.004757,2.740682,0.020041,0.007429
+"Handover interruption, 0 or 20 ms (50 ms)",high,0.973435,0.004821,2.736432,0.019869,0.007506
+"CSI age, 2 or 8 ms (4 ms)",low,0.974126,0.00474,2.73206,0.019786,0.007197
+"CSI age, 2 or 8 ms (4 ms)",high,0.974118,0.00444,2.744331,0.019005,0.007557
+"HARQ transmissions, 2 or 6 (4)",low,0.964027,0.004969,2.729674,0.019471,0.02041
+"HARQ transmissions, 2 or 6 (4)",high,0.972774,0.004837,2.730272,0.019547,0.007506
+"BLER target, 1% or 20% (10%)",low,0.914493,0.010089,2.457284,0.034166,0.026495
+"BLER target, 1% or 20% (10%)",high,0.981558,0.003668,2.755777,0.017459,0.004858
+"Shadow-fading spread, −2 or +2 dB",low,0.987221,0.003175,2.793334,0.015463,0.002802
+"Shadow-fading spread, −2 or +2 dB",high,0.957718,0.005816,2.669722,0.023204,0.015093
+"Link budget, −3 or +3 dB",low,0.949889,0.006524,2.601429,0.025474,0.016103
+"Link budget, −3 or +3 dB",high,0.987048,0.00327,2.824446,0.01546,0.00343
+"Grant delay, 0 or 8 ms (4 ms)",low,0.973325,0.004738,2.729622,0.01963,0.007587
+"Grant delay, 0 or 8 ms (4 ms)",high,0.971926,0.004879,2.730727,0.019513,0.007814
+"Core-network share, 10 or 30 ms (20 ms)",low,0.976164,0.004415,2.730172,0.019569,0.007701
+"Core-network share, 10 or 30 ms (20 ms)",high,0.969216,0.005136,2.730172,0.019569,0.007701
+Constant LOS,alt,0.999989,2.3e-05,2.983353,0.000208,0.0
+10 MHz carrier,alt,0.987992,0.002878,11.001041,0.071258,0.004344
+Poisson frame arrivals,alt,0.953471,0.005105,2.747529,0.03164,0.010777

@@ -1,0 +1,4 @@
+case,safety_frames,safety_within_80ms_pct,ci95_half_pct,safety_p95_ms,safety_p99_9_ms,safety_mean_delivered_ms,safety_not_delivered_pct,saloon_on_time_pct,saloon_on_time_mbps,saloon_not_delivered_pct
+sp_rma,272317,97.268,0.484,37.0,inf,24.4,0.77,0.0,0.0,93.47
+sp_los,272317,99.999,0.002,28.3,62.6294211132481,21.5,0.0,0.0,0.0,92.87
+fcfs_rma,272317,0.0,0.0,inf,inf,313.7,81.358,0.0,0.0,81.98

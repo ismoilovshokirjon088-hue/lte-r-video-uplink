@@ -1,0 +1,3 @@
+target_pct,bitrate_mbps_pooled,bitrate_ci_low,bitrate_ci_high
+99.9,0.731,0.669,0.802
+99,2.017,1.942,2.092
