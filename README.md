@@ -1,7 +1,7 @@
 # LTE-R onboard video uplink: strict priority versus FCFS (simulation code)
 
 Code for the simulation results of the manuscript on strict-priority LTE-R uplink scheduling for
-onboard video surveillance on high-speed railways (Kurbanov, Ismoilov; target journal MDPI *Telecom*).
+onboard video surveillance on high-speed railways (Kurbanov, Ismoilov, Yaronova, Ablayeva, Merganov, Nasimov; target journal MDPI *Network*).
 It simulates a proposed 900 MHz LTE-R deployment; it contains no field measurements.
 
 ## Layout
