@@ -1,4 +1,4 @@
-# Figure 6: speed x bitrate reliability map
+# Manuscript Figure 7: speed x bitrate reliability map
 
 **Question:** Across 150-350 km/h and 0.25-5 Mbit/s per camera at 3 km ISD, where does each scheduler meet 99.9% and how much saloon video gets through?
 

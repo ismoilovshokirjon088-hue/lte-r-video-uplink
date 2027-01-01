@@ -1,4 +1,4 @@
-# Figure 7: safety video across the cell border
+# Manuscript Figure 8: safety video across the cell border
 
 **Question:** Where along the cell do safety frames miss the budget: in the handover gap or in the cell-edge channel?
 

@@ -1,4 +1,4 @@
-# Figure 5: stress case, both video classes
+# Manuscript Figure 5: stress case, both video classes
 
 **Question:** At 350 km/h, 3 km ISD and 48 Mbit/s offered, does strict priority keep safety video inside the 80 ms radio budget, and what happens to saloon video?
 

@@ -1,4 +1,4 @@
-# Figure 9: assumption sensitivity (tornado)
+# Manuscript Figure 12: assumption sensitivity (tornado)
 
 **Question:** Which single modelling assumption could change the stress-case verdict?
 

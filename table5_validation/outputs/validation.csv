@@ -8,3 +8,4 @@ rho,service_ms,queue,theory_mean_ms,sim_mean_ms,ci95_ms,difference_ms,difference
 0.5,20.83,SP_HP,22.32,22.97,0.03,0.65,2.91
 0.5,20.83,SP_BE,35.71,36.52,0.18,0.81,2.27
 0.5,20.83,FCFS,31.25,32.07,0.14,0.82,2.62
+5.5 (HP 0.69),11.5,SP_HP,24.3,24.87,0.19,0.57,2.35

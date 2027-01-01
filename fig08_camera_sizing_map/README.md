@@ -1,4 +1,4 @@
-# Figure 8: safety cameras per carrier
+# Manuscript Figure 9: safety cameras per carrier
 
 **Question:** How many of the 16 cameras can one carrier serve as safety video at 99.9% within 80 ms, per ISD and bitrate, at 350 km/h?
 

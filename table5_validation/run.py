@@ -42,6 +42,24 @@ def main():
                 err = (m - th[name]) / th[name] * 100
                 rows.append([rho, round(S, 2), name, round(th[name], 2), round(m, 2), round(h, 2), round(m - th[name], 2), round(err, 2)])
                 print(f"rho={rho} S={S:.1f} ms {name}: theory {th[name]:.2f}  sim {m:.2f} +/- {h:.2f}  ({err:+.2f}%)")
+    # Operating point of the paper: HP load rho1 = 6/8.71 = 0.69 while the total load is far above
+    # capacity (BE backlogged, discard timers active). Under preemptive priority T1 depends on rho1 only.
+    for r1 in (0.69,):
+        fps_o = 30.0  # short frames so that the 100 ms HP discard timer rarely truncates the sojourn time
+        rate_hp = r1 * C_BPS / N_HP
+        S = (rate_hp / fps_o) / C_BPS * 1e3
+        l1 = N_HP * fps_o / 1e3
+        th1 = S + l1 * S ** 2 / (2 * (1 - l1 * S))
+        rate_be = 5.5 * C_BPS / N_BE
+        cfgs = [dict(speed=150.0, isd=3000.0, seed=s, scheduler="SP", n_hp=N_HP, n_be=N_BE, rate_hp=rate_hp,
+                     rate_be=rate_be, fixed_cap_bits=int(C_BPS / 1e3), poisson=True, fps=fps_o, harq=0, ho=0,
+                     sched_delay_ms=0, dec_delay_ms=0, t_sim_s=300.0) for s in sim.seeds()]
+        rs = sim.run_many(cfgs)
+        m, h = sim.ci95([np.mean(x["delay_hp"][np.isfinite(x["delay_hp"])]) for x in rs])
+        lost = np.mean([np.mean(~np.isfinite(x["delay_hp"])) for x in rs])
+        err = (m - th1) / th1 * 100
+        rows.append(["5.5 (HP 0.69)", round(S, 2), "SP_HP", round(th1, 2), round(m, 2), round(h, 2), round(m - th1, 2), round(err, 2)])
+        print(f"overload: HP rho1={r1} S={S:.1f} ms theory {th1:.2f} sim {m:.2f} +/- {h:.2f} ({err:+.2f}%), HP lost {lost*100:.3f}%")
     io.write_csv(os.path.join(OUT, "validation.csv"), rows,
                  ["rho", "service_ms", "queue", "theory_mean_ms", "sim_mean_ms", "ci95_ms", "difference_ms", "difference_pct"])
     io.write_meta(OUT, dict(script="table5_validation/run.py", capacity_bps=C_BPS, fps=FPS,

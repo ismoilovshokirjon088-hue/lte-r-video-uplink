@@ -32,9 +32,24 @@ def ipack(fixed=0, harq=1, ho=1, fullbuf=0, dec_delay=None):
                      V("n_sinusoids"), fixed, harq, ho, fullbuf], dtype=np.int64)
 
 
+def gop_sizes(n_frames, mean_bits, gop_n, ip_ratio, phase):
+    """Frame sizes of one IPPP camera stream: one I frame every gop_n frames, ip_ratio times the
+    P-frame size, mean bitrate preserved. phase = index of the first I frame within the GOP."""
+    if gop_n <= 1 or ip_ratio == 1.0:
+        return np.full(n_frames, int(round(mean_bits)), np.int64)
+    p_bits = mean_bits * gop_n / (ip_ratio + gop_n - 1)
+    sz = np.full(n_frames, p_bits)
+    sz[(np.arange(n_frames) - phase) % gop_n == 0] = ip_ratio * p_bits
+    return np.round(sz).astype(np.int64)
+
+
 def make_traffic(rng, n_hp, n_be, rate_hp_bps, rate_be_bps, t_end_ms, scheduler,
-                 poisson=False, sched_delay_ms=None, fps=None):
-    """Frames of n_hp HP and n_be BE cameras. Constant bitrate, fps frames/s, random phase.
+                 poisson=False, sched_delay_ms=None, fps=None, gop_n=1, ip_ratio=1.0,
+                 gop_align="random"):
+    """Frames of n_hp HP and n_be BE cameras. fps frames/s, random phase.
+    gop_n, ip_ratio: IPPP group of pictures (gop_n = 1 or ip_ratio = 1 gives constant frame size).
+    gop_align: 'random' (independent GOP phase per camera), 'aligned' (all HP cameras send their
+    I frames in the same frame period) or 'staggered' (HP cameras spread evenly over the GOP).
 
     scheduler: 'SP' (queue 0 = HP, queue 1 = BE) or 'FCFS' (one queue, arrival order).
     """
@@ -43,17 +58,33 @@ def make_traffic(rng, n_hp, n_be, rate_hp_bps, rate_be_bps, t_end_ms, scheduler,
     t_list, s_list, c_list = [], [], []
     for c, (n, rate) in enumerate(((n_hp, rate_hp_bps), (n_be, rate_be_bps))):
         fsize = int(round(rate / fps))
-        for _ in range(n):
+        gopm = gop_n > 1 and ip_ratio != 1.0
+        ph0 = rng.uniform(0, 1e3 / fps) if gopm else 0.0
+        g0 = int(rng.integers(0, gop_n)) if gopm else 0
+        for j in range(n):
             if poisson:
                 lam = fps / 1e3
                 k = int(t_end_ms * lam * 1.2) + 50
                 tt = np.cumsum(rng.exponential(1 / lam, k))
                 tt = tt[tt < t_end_ms]
+            elif c == 0 and gop_align in ("aligned", "staggered") and gopm:
+                tt = ph0 + 0.5 * j + np.arange(0, t_end_ms, 1e3 / fps)
+                tt = tt[tt < t_end_ms]
             else:
                 tt = rng.uniform(0, 1e3 / fps) + np.arange(0, t_end_ms, 1e3 / fps)
                 tt = tt[tt < t_end_ms]
+            if not gopm:
+                sz = np.full(tt.size, fsize, np.int64)
+            else:
+                if c == 0 and gop_align == "aligned":
+                    gph = g0
+                elif c == 0 and gop_align == "staggered":
+                    gph = (g0 + (j * gop_n) // max(n, 1)) % gop_n
+                else:
+                    gph = int(rng.integers(0, gop_n))
+                sz = gop_sizes(tt.size, rate / fps, gop_n, ip_ratio, gph)
             t_list.append(tt)
-            s_list.append(np.full(tt.size, fsize, np.int64))
+            s_list.append(sz)
             c_list.append(np.full(tt.size, c, np.int64))
     if not t_list:
         z = np.zeros(0)
@@ -118,7 +149,8 @@ def _run_seed(cfg):
     else:
         tr = make_traffic(rng, cfg["n_hp"], cfg["n_be"], cfg["rate_hp"], cfg["rate_be"],
                           t_arr_end, cfg["scheduler"], cfg.get("poisson", False),
-                          cfg.get("sched_delay_ms"), cfg.get("fps"))
+                          cfg.get("sched_delay_ms"), cfg.get("fps"), cfg.get("gop_n", 1),
+                          cfg.get("ip_ratio", 1.0), cfg.get("gop_align", "random"))
     x0 = rng.uniform(0, cfg["isd"]) if cfg.get("x0") is None else cfg["x0"]
     out = simulate(t_sim_ms, v_mps, float(cfg["isd"]), float(x0), seed, pack(speed, cfg.get("force_los", 0.0), cfg.get("t_ho_ms")),
                    ipack(fixed, cfg.get("harq", 1), cfg.get("ho", 1), 1 if cfg.get("fullbuf") else 0,
