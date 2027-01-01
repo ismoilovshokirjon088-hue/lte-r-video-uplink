@@ -1,4 +1,4 @@
-# Figure 4: uplink capacity map
+# Manuscript Figure 4: uplink capacity map
 
 **Question:** Which parameter sets the uplink capacity of one 5 MHz carrier: speed or inter-site distance?
 
